@@ -120,3 +120,31 @@ resource "aws_dynamodb_table" "patterns" {
 
   tags = var.tags
 }
+
+# Table 4: observability-services
+# Stores registered services for auto-discovery
+resource "aws_dynamodb_table" "services" {
+  name           = "${var.project_name}-${var.environment}-services"
+  billing_mode   = "PAY_PER_REQUEST"
+  hash_key       = "service_name"
+
+  attribute {
+    name = "service_name"
+    type = "S"
+  }
+
+  attribute {
+    name = "status"
+    type = "S"
+  }
+
+  # GSI for querying active services
+  global_secondary_index {
+    name            = "status-index"
+    hash_key        = "status"
+    range_key       = "service_name"
+    projection_type = "ALL"
+  }
+
+  tags = var.tags
+}
