@@ -44,9 +44,9 @@ resource "aws_dynamodb_table" "logs" {
     projection_type = "ALL"
   }
 
-  # TTL for automatic cleanup (optional - 30 days)
+  # TTL for automatic cleanup (7 days for cost optimization)
   ttl {
-    attribute_name = "ttl"
+    attribute_name = "expires_at"
     enabled        = true
   }
 
